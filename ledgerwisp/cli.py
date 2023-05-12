@@ -4,6 +4,7 @@ import argparse
 from typing import Sequence
 
 from .data_manager import LedgerFileStore
+from .entries import ExpenseEntry, HabitEntry
 from .reports import finance_summary, habit_summary
 
 
@@ -39,23 +40,21 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     store = LedgerFileStore()
     if args.command == "add-expense":
-        entry = {
-            "type": "expense",
-            "amount": args.amount,
-            "category": args.category,
-            "note": args.note,
-            "origin": args.origin,
-        }
+        entry = ExpenseEntry(
+            amount=args.amount,
+            category=args.category,
+            note=args.note,
+            origin=args.origin,
+        ).to_dict()
         store.append_entry(entry)
         store.persist()
         print(f"Recorded expense ${args.amount:.2f} under {args.category}.")
     elif args.command == "add-habit":
-        entry = {
-            "type": "habit",
-            "name": args.name,
-            "notes": args.notes,
-            "goal": args.goal,
-        }
+        entry = HabitEntry(
+            name=args.name,
+            notes=args.notes,
+            goal=args.goal,
+        ).to_dict()
         store.append_entry(entry)
         store.persist()
         print(f"Logged habit '{args.name}' ({args.goal} goal).")
