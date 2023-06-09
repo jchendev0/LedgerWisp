@@ -27,3 +27,14 @@ python -m ledgerwisp.cli summary --days 30
 ```
 
 More commands will be documented as the CLI grows.
+
+## CLI Commands Overview
+- `add-expense`: Adds a timestamped expense entry with category and note metadata.
+- `add-habit`: Logs a habit completion, allowing a simple goal counter per occurrence.
+- `summary`: Prints recent totals grouped by category plus habit counts in the chosen window.
+
+## Supporting Scripts and Tests
+- `scripts/seed_demo.py` seeds a demo ledger so the CLI output can be inspected without building data manually.
+- Basic Pytest coverage lives under `tests/` to protect the reporting helpers while the CLI remains lightweight.
+
+As the codebase grows, additional sections will capture daily notes or plans so future commits mirror realistic solo work.
