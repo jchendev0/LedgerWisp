@@ -1,0 +1,13 @@
+# Bytecode and build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Temporary logs and demo data
+*.log
+demo/
+ledgerwisp_data.json
+
+# Metadata files tracked outside normal workflows
+AGENTS.md
