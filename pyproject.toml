@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ledgerwisp"
+version = "0.1.0"
+description = "A CLI companion for tracking micro-finance and habits."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "jchendev0", email = "inskpxf3231@outlook.com" }
+]
+keywords = ["finance", "habit", "cli", "personal"]
+
+[project.scripts]
+ledgerwisp = "ledgerwisp.cli:main"
